@@ -14,7 +14,7 @@ MoviePilot 插件：把**飞书机器人自定义菜单**发出的中文文本�
 
 ## 安装
 
-1. 从 GitHub 仓库安装：MP 插件市场 → 仓库 `SixOrg/MoviePilot-Plugins` → 找到 `飞书中文命令` → 安装；或把 `plugins.v2/feishuzhcmd/` 目录放入本地插件仓库后刷新市场；
+1. 从 GitHub 仓库安装：MP 插件市场 → 仓库 `SixOrg/MoviePilot-Plugins` → 找到 `飞书中文命令` → 安装；或把 `plugins.v3/feishuzhcmd/` 目录放入本地插件仓库后刷新市场（仅支持 MoviePilot V3）；
 2. MP 后台 → 插件 → 启用 `飞书中文命令`；
 3. 在插件配置页确认「启用插件」已打开，映射表按你的实际菜单名核对（默认已按推荐分组方案填好）；
 4. 飞书后台保持一致性：菜单名保持现有中文或自定义，但必须与映射表左边一致。

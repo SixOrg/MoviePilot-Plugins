@@ -86,11 +86,11 @@ _HINT_RE = re.compile(r"可输入[：:].*?退出[`'']?\s*[。\.]", re.DOTALL)
 # 主链接走 jsDelivr（国内访问通常比 GitHub 直连快），备用为 GitHub raw 直链。
 GUIDE_URL = (
     "https://cdn.jsdelivr.net/gh/SixOrg/MoviePilot-Plugins@main/"
-    "plugins.v2/feishuzhcmd/docs/feishu-menu-guide.pdf"
+    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide.pdf"
 )
 GUIDE_URL_BACKUP = (
     "https://raw.githubusercontent.com/SixOrg/MoviePilot-Plugins/main/"
-    "plugins.v2/feishuzhcmd/docs/feishu-menu-guide.pdf"
+    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide.pdf"
 )
 
 # 出站挂接：飞书 client 上名字含这些关键词的方法才视为发送方法
