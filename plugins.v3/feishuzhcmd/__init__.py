@@ -17,9 +17,9 @@ MP 的「订阅列表 / 站点列表」等命令回复里自带一段命令行�
 让订阅/站点卡片与其他命令一样整洁。按钮、翻页输入（n/p/ID）不受影响。
 
 v1.2 新增：配置页内置教程入口
-把《MP 飞书［中文菜单］交互配置教程（第二版）》PDF 随插件仓库一起托管在
-docs/feishu-menu-guide.pdf，配置页顶部提供一个按钮，点击即可在浏览器中
-打开该教程（主链接走 jsDelivr，并为国内网络保留 GitHub raw 备用地址）。
+把《MP 飞书［中文菜单］交互配置教程（第三版-MP V3.3.3）》PDF 随插件仓库
+一起托管在 docs/feishu-menu-guide-v3.pdf，配置页顶部提供一个按钮，点击即可
+在浏览器中打开该教程（主链接走 jsDelivr，并为国内网络保留 GitHub raw 备用地址）。
 
 v1.3 适配 MP v3.3 统一渠道授权：
 管理员判定优先走官方 matches_channel_admin / get_channel_authorization，
@@ -97,11 +97,11 @@ _HINT_RE = re.compile(r"可输入[：:].*?退出[`'']?\s*[。\.]", re.DOTALL)
 # 主链接走 jsDelivr（国内访问通常比 GitHub 直连快），备用为 GitHub raw 直链。
 GUIDE_URL = (
     "https://cdn.jsdelivr.net/gh/SixOrg/MoviePilot-Plugins@main/"
-    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide.pdf"
+    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide-v3.pdf"
 )
 GUIDE_URL_BACKUP = (
     "https://raw.githubusercontent.com/SixOrg/MoviePilot-Plugins/main/"
-    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide.pdf"
+    "plugins.v3/feishuzhcmd/docs/feishu-menu-guide-v3.pdf"
 )
 
 # 出站挂接：飞书 client 上名字含这些关键词的方法才视为发送方法
@@ -788,7 +788,7 @@ class feishuzhcmd(_PluginBase):
                                             "type": "info",
                                             "variant": "tonal",
                                             "density": "comfortable",
-                                            "title": "配置教程：MP 飞书［中文菜单］交互配置（第二版）",
+                                            "title": "配置教程：MP 飞书［中文菜单］交互配置（第三版）",
                                             "text": (
                                                 "从注册飞书、建企业自建应用、开权限、配事件与回调，"
                                                 "到建中文菜单的完整流程，图文对照。"
