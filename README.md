@@ -4,7 +4,7 @@ MoviePilot 第三方插件集合，由「六个橙子」开发维护。当前收
 
 ## V3 插件
 
-### 一键优选hosts（YijianHosts）v1.0
+### 一键优选hosts（YijianHosts）v1.3
 
 > CloudflareSpeedTest 全局优选后将所需站点写入 hosts / 支持手动自定义
 
@@ -15,6 +15,7 @@ MoviePilot 第三方插件集合，由「六个橙子」开发维护。当前收
 - **写入查看**：按 IP 分组明细，支持一键清空
 - **消息推送**：运行完成按分区模板推送
 - **定时 / 立即运行**：立即运行可终止旧任务重新开始
+- **v1.3 兼容修复**：适配 MoviePilot 新版调度器初始化时序，避免插件重载时刷「调度器服务未初始化」警告
 - [详情见插件文档](plugins.v3/yijianhosts/README.md)
 
 ### 飞书中文命令（feishuzhcmd）v1.3

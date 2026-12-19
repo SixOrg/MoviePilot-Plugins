@@ -71,7 +71,7 @@ class YijianHosts(_PluginBase):
 
     plugin_name = "一键优选hosts"
     plugin_desc = "CloudflareSpeedTest全局优选后将所需站点写入hosts/支持手动自定义"
-    plugin_version = "1.2"
+    plugin_version = "1.3"
     plugin_icon = "https://raw.githubusercontent.com/SixOrg/MoviePilot-Plugins/main/icons/yijianhosts.png"
     plugin_author = "六个橙子"
     author_url = "https://github.com/SixOrg"
@@ -167,8 +167,7 @@ class YijianHosts(_PluginBase):
                 "以下域名同时出现在目标站点与自定义站点中：" + "、".join(self._conflicts),
             )
         # 一次性触发任务
-        if config.get("onlyonce"):
-            self._add_once("run_all", "一键优选hosts-立即运行")
+        if config.get("onlyonce") and self._add_once("run_all", "一键优选hosts-立即运行"):
             config["onlyonce"] = False
             self.update_config(config)
 
@@ -217,6 +216,14 @@ class YijianHosts(_PluginBase):
             return
         try:
             remove_once(self.__class__.__name__, "run_all")
+        except RuntimeError as err:
+            # MoviePilot 升级后，插件初始化可能早于宿主调度器注册；此时没有
+            # 待清理的一次性任务，静默跳过即可，避免每次重载都刷 warning。
+            msg = str(err)
+            if "调度器服务未初始化" in msg or "register_scheduler_class" in msg:
+                logger.debug("一键优选hosts 跳过清理一次性任务：调度器尚未初始化")
+                return
+            logger.warning(f"一键优选hosts 清理一次性任务失败：{err}")
         except Exception as err:
             logger.warning(f"一键优选hosts 清理一次性任务失败：{err}")
 
@@ -1154,15 +1161,27 @@ class YijianHosts(_PluginBase):
         return bool(re.fullmatch(
             r"[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+(?::\d{1,5})?", domain))
 
-    def _add_once(self, job_id: str, name: str) -> None:
-        """向宿主调度器追加一次性任务。"""
+    def _add_once(self, job_id: str, name: str) -> bool:
+        """向宿主调度器追加一次性任务；返回是否注册成功。"""
         add_once = getattr(scheduler_sdk, "add_plugin_once_job", None)
         if not add_once:
             logger.warning("一键优选hosts 宿主调度器不支持一次性任务")
-            return
+            return False
         func = getattr(self, job_id, None)
-        if func:
+        if not func:
+            return False
+        try:
             add_once(self.__class__.__name__, job_id, func, name, delay_seconds=ONCE_DELAY)
+            return True
+        except RuntimeError as err:
+            msg = str(err)
+            if "调度器服务未初始化" in msg or "register_scheduler_class" in msg:
+                logger.debug("一键优选hosts 跳过一次性任务：调度器尚未初始化")
+                return False
+            logger.warning(f"一键优选hosts 添加一次性任务失败：{err}")
+        except Exception as err:
+            logger.warning(f"一键优选hosts 添加一次性任务失败：{err}")
+        return False
 
     def _send_notify(self, title: str, text: str) -> None:
         """发送通知（沿用宿主通知开关与收件人路由）。"""
